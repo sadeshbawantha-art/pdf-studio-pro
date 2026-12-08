@@ -1,0 +1,20 @@
+{
+  "version": "1.0.8",
+  "files": [
+    {
+      "name": "PDF-Studio-Pro-Setup-1.0.8.exe",
+      "sha256": "4e43680aa5f328ffc902eb70808b804f2aa999530a906741357e85fd437f92ad",
+      "size": 267968296
+    },
+    {
+      "name": "PDF-Studio-Pro-1.0.8-Mac.zip",
+      "sha256": "550a38f76521921915e824260e3869a5ba2c63eecfc67453a7b0cd12aa45d59f",
+      "size": 285884296
+    },
+    {
+      "name": "PDF-Studio-Pro-1.0.8-linux-x64.tar.gz",
+      "sha256": "9e1d2f861e8eaf673117e68f90508c553f8e9d085de0130423238364311c5f53",
+      "size": 146357276
+    }
+  ]
+}
