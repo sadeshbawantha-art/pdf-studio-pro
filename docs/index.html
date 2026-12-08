@@ -42,6 +42,12 @@
   .btn:active { transform: translateY(0); }
   .btn svg { width: 22px; height: 22px; }
   .meta { color: #8d93a5; font-size: 13.5px; margin-top: 12px; min-height: 20px; }
+  .sum { margin-top: 6px; color: #8d93a5; font-size: 12.5px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sum[hidden] { display: none; }
+  .sum code { font: 12px Consolas, "SF Mono", Menlo, monospace; color: #c9cdd8; background: rgba(255,255,255,.06); border-radius: 5px; padding: 2px 7px; }
+  .sum button { border: 0; background: none; color: #c9cdd8; font-size: 12.5px; padding: 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); }
+  .sum a { color: #c9cdd8; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.3); }
+  .sum button:hover, .sum a:hover { color: #fff; }
   .link { background: none; border: 0; color: #d6d9e3; font-size: 14.5px; padding: 6px 2px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
   .link:hover { color: #fff; text-decoration-color: #fff; }
 
@@ -142,7 +148,7 @@
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#"><img src="icon.png" alt="">PDF Studio Pro</a>
-    <nav><a href="#features">Features</a><a href="#faq">Help</a><a href="https://github.com/sadeshbawantha-art/pdf-studio-pro/releases">All versions</a></nav>
+    <nav><a href="#features">Features</a><a href="#faq">Help</a><a href="about.html">About</a><a href="https://github.com/sadeshbawantha-art/pdf-studio-pro/releases">All versions</a></nav>
   </div>
 </header>
 
@@ -163,9 +169,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
           <span id="dlLabel">Download</span>
         </a>
-        <button class="link" id="cmdToggle" type="button">or install with one command</button>
+        <button class="link" id="cmdToggle" type="button">Advanced: install from the command line</button>
       </div>
       <div class="meta" id="meta">Free · Windows 10/11, macOS 12+, 64-bit Linux</div>
+      <div class="sum" id="sum" hidden>SHA-256 <code id="sumText" title=""></code><button type="button" id="sumCopy">Copy</button><a href="about.html#verify">How to check</a></div>
 
       <div class="cmd" id="cmd">
         <p id="cmdHint"></p>
@@ -218,6 +225,7 @@
     <p class="sub">Short answers to the usual ones.</p>
     <div class="faq">
       <details><summary>Windows or macOS warns me about the file</summary><div><p>The app isn't registered with Microsoft's or Apple's paid programmes, so new apps get a warning. It's safe to continue: on Windows click <b>More info › Run anyway</b>; on a Mac right-click the installer and choose <b>Open</b> (macOS 15: System Settings › Privacy &amp; Security › <b>Open Anyway</b>). The one-command install avoids the warning.</p></div></details>
+      <details><summary>Is my download genuine and safe?</summary><div><p>Download only from this page or the official releases page. Microsoft Defender finds nothing in the installers, and every file has a published SHA-256 checksum (shown under the download button) that you can compare with your download – <a href="about.html#verify">here's how</a>. Your documents never leave your computer: see the <a href="privacy.html">privacy policy</a>.</p></div></details>
       <details><summary>Installing on a computer without internet</summary><div><p>Every download is a complete installer. Download the file on any computer, copy it with a USB drive, Google Drive or e-mail, and open it on the other computer. It updates itself whenever it's online.</p></div></details>
       <details><summary>Which computers are supported?</summary><div><p>Windows 10 and 11 (64-bit Intel/AMD and ARM), macOS 12 Monterey or newer (Apple Silicon and Intel), and 64-bit Linux with a desktop. Windows 7, 8 and 32-bit Windows are not supported.</p></div></details>
       <details><summary>How do updates work?</summary><div><p>On Windows the app downloads new versions in the background and asks to restart. On Mac and Linux it tells you when a new version is ready – or run the one-line install command again.</p></div></details>
@@ -226,7 +234,7 @@
   </div>
 </section>
 
-<footer><div class="wrap"><span>PDF Studio Pro – free PDF editor</span><a href="https://github.com/sadeshbawantha-art/pdf-studio-pro/releases">All versions &amp; release notes</a></div></footer>
+<footer><div class="wrap"><span>PDF Studio Pro – free PDF editor</span><span><a href="about.html">About &amp; contact</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/sadeshbawantha-art/pdf-studio-pro/releases">All versions &amp; release notes</a></span></div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -254,7 +262,7 @@
       more: 'To install for every user, run <b>sudo sh install.sh</b> instead.',
     },
   };
-  let os = null, rel = null;
+  let os = null, rel = null, sums = null;
 
   // which system is this?
   const ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
@@ -270,6 +278,10 @@
     $('dlLabel').textContent = `Download for ${o.name}`;
     $('dl').href = a ? a.browser_download_url : `https://github.com/${REPO}/releases/latest`;
     $('meta').textContent = [rel && `Version ${String(rel.tag_name).replace(/^v/, '')}`, a && mb(a.size), o.req].filter(Boolean).join(' · ') + (mobile ? ' – open this page on your computer to install' : '');
+    // published SHA-256 of this download (checksums.json is written by every release)
+    const s = sums && (!rel || String(rel.tag_name).replace(/^v/, '') === sums.version) && sums.files.find(f => o.re.test(f.name));
+    $('sum').hidden = !s;
+    if (s) { $('sumText').textContent = s.sha256.slice(0, 12) + '…' + s.sha256.slice(-8); $('sumText').title = `${s.name}\n${s.sha256}`; $('sumCopy').dataset.v = s.sha256; }
     $('cmdText').textContent = o.cmd; $('cmdHint').textContent = o.cmdHint;
     $('nextSteps').innerHTML = o.steps.map(s => `<li>${s}</li>`).join('');
     $('nextMore').innerHTML = o.more;
@@ -291,7 +303,11 @@
     $('copy').textContent = 'Copied ✓'; setTimeout(() => { $('copy').textContent = 'Copy'; }, 1600); toast('Command copied – paste it into ' + (os === 'win' ? 'PowerShell' : 'Terminal'));
   });
   $('uninstallCmd').textContent = `curl -fsSL ${base}install.sh | bash -s -- --uninstall`;
+  $('sumCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('sumCopy').dataset.v); toast('Checksum copied'); } catch (_) { toast($('sumCopy').dataset.v); }
+  });
   choose(detected);
+  fetch('checksums.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.files) { sums = j; choose(os); } }).catch(() => {});
 
   // newest release: real download links, size, and what's new
   fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
