@@ -1,0 +1,27 @@
+/* simple text pages (privacy, about) – same look as the download page */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Ubuntu, Arial, sans-serif; color: #161a24; background: #f7f8fb; -webkit-font-smoothing: antialiased; }
+a { color: #c42722; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.bar { background: #161a24; }
+.bar .wrap { max-width: 1000px; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; }
+.logo img { width: 28px; height: 28px; border-radius: 7px; }
+.bar nav a { color: #b8bdcc; text-decoration: none; font-size: 14px; margin-left: 20px; }
+.bar nav a:hover { color: #fff; }
+.doc { padding-top: 40px; padding-bottom: 20px; }
+h1 { font-size: 34px; letter-spacing: -.5px; margin: 0 0 6px; }
+h2 { font-size: 20px; margin: 34px 0 8px; }
+.lead { font-size: 18px; color: #5b6273; }
+.muted { color: #5b6273; font-size: 14px; }
+.summary { background: #fff; border: 1px solid #e6e8ef; border-left: 4px solid #2e7d32; border-radius: 10px; padding: 14px 18px; margin: 20px 0; }
+ul { padding-left: 22px; }
+li { margin: 6px 0; }
+code { background: #eceef3; border-radius: 5px; padding: 1px 6px; font-size: 14px; word-break: break-all; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.card { display: block; background: #fff; border: 1px solid #e6e8ef; border-radius: 12px; padding: 16px 18px; text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(20,25,40,.08); border-color: #f0b8b6; }
+.card b { display: block; color: #c42722; margin-bottom: 4px; }
+.card span { color: #5b6273; font-size: 14px; }
+.foot { margin-top: 40px; padding-top: 20px; padding-bottom: 40px; border-top: 1px solid #e6e8ef; color: #5b6273; font-size: 14px; }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
