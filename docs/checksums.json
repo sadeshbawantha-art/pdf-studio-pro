@@ -1,20 +1,20 @@
 {
-  "version": "1.0.11",
+  "version": "1.0.12",
   "files": [
     {
-      "name": "PDF-Studio-Pro-Setup-1.0.11.exe",
-      "sha256": "1f7fb29d35e13c6c1cd934d3715c952c20670cf2639cd00e48c66e0a8a2f4df1",
-      "size": 268008657
+      "name": "PDF-Studio-Pro-Setup-1.0.12.exe",
+      "sha256": "6c92a77a565ed6426ea7510fd82c723e27cdc6b506f719c503840eafcf6e6189",
+      "size": 268034800
     },
     {
-      "name": "PDF-Studio-Pro-1.0.11-Mac.zip",
-      "sha256": "b5548e9ecbb77c63990c4e8a32a02eef28f40e09abf6b8eeb49e1ed0f8c7fc2e",
-      "size": 285929191
+      "name": "PDF-Studio-Pro-1.0.12-Mac.zip",
+      "sha256": "89873934cc8435c4e13293010b950470a0f1e6b2319194eba45af4c1cbd08a7b",
+      "size": 285958203
     },
     {
-      "name": "PDF-Studio-Pro-1.0.11-linux-x64.tar.gz",
-      "sha256": "95f1d782d6c4dad9ca0565cc7c630cc9682b674bf274bdfb0c06bf85c24e950e",
-      "size": 146381761
+      "name": "PDF-Studio-Pro-1.0.12-linux-x64.tar.gz",
+      "sha256": "b01983f7dd5fd234a95342beca61ac0a31b376177e80e2e79094f9fca7b0ca3e",
+      "size": 146395156
     }
   ]
 }
